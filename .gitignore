@@ -1,0 +1,45 @@
+# Python virtual environments
+fraudenv/
+backend/backendenv/
+.venv/
+venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Source dataset (493 MB, re-downloadable)
+data/
+
+# Generated model artifacts - rebuild with src/train_*.py
+artifacts/
+models/
+notebooks/catboost_info/
+
+# Generated preview / screenshot output
+.preview/
+
+# Node build output (see frontend/.gitignore too)
+node_modules/
+frontend/dist/
+
+# Local env files and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Editor / OS cruft
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.log
