@@ -1289,7 +1289,7 @@ function ModelAnalytics({ model }) {
   );
 }
 
-function SecurityIllustration({ state = "idle", compact = false }) {
+function SecurityIllustration({ state = "idle", compact = false, heroVideo = false }) {
   const safe = state === "safe";
   const fraud = state === "fraud";
   const analyzing = state === "analyzing";
@@ -1297,6 +1297,7 @@ function SecurityIllustration({ state = "idle", compact = false }) {
   return <div className={`security-visual security-${state} ${compact ? "is-compact" : ""}`} role="img" aria-label={caption}>
     <div className="visual-halo halo-one" aria-hidden="true" /><div className="visual-halo halo-two" aria-hidden="true" />
     <div className="visual-orbit orbit-one" aria-hidden="true" /><div className="visual-orbit orbit-two" aria-hidden="true" />
+    {heroVideo && <><video className="panel-bg-video" src="/background/website-background.mp4" poster="/background/website-background-poster.jpg" autoPlay muted loop playsInline preload="auto" tabIndex={-1} /><span className="panel-bg-veil" aria-hidden="true" /></>}
     <svg viewBox="0 0 420 300" aria-hidden="true">
       <defs><linearGradient id={`card-gradient-${state}`} x1="0" x2="1"><stop offset="0" stopColor={fraud ? "#b91c1c" : safe ? "#0f766e" : "#1d4ed8"} /><stop offset="1" stopColor={fraud ? "#e05260" : safe ? "#14b8a6" : "#06b6d4"} /></linearGradient></defs>
       <path className="visual-network-line line-a" d="M28 228 108 178 176 210 256 118 350 152 396 82" />
@@ -1789,7 +1790,7 @@ function App() {
   return (
     <div className={`app-shell ${reducedMotion ? "reduced-motion" : ""}`}>
       <style>{STYLES}</style>
-      <div className="ambient" aria-hidden="true">{reducedMotion ? <img className="ambient-video" src="/background/website-background-poster.jpg" alt="" /> : <video className="ambient-video" src="/background/website-background.mp4" poster="/background/website-background-poster.jpg" autoPlay muted loop playsInline preload="auto" />}<span className="ambient-blob blob-one" /><span className="ambient-blob blob-two" /><span className="ambient-blob blob-three" /><span className="ambient-grid-lines" /><span className="ambient-particle particle-one" /><span className="ambient-particle particle-two" /><span className="ambient-particle particle-three" /><span className="ambient-particle particle-four" /></div>
+      <div className="ambient" aria-hidden="true">{theme === "dark" ? (reducedMotion ? <img className="ambient-video" src="/background/website-background-poster.jpg" alt="" /> : <video className="ambient-video" src="/background/website-background.mp4" poster="/background/website-background-poster.jpg" autoPlay muted loop playsInline preload="auto" />) : null}<span className="ambient-blob blob-one" /><span className="ambient-blob blob-two" /><span className="ambient-blob blob-three" /><span className="ambient-grid-lines" /><span className="ambient-particle particle-one" /><span className="ambient-particle particle-two" /><span className="ambient-particle particle-three" /><span className="ambient-particle particle-four" /></div>
       <a className="skip-link" href="#main-content">Skip to dashboard content</a>
       <header className="topbar">
         <div className="topbar-inner">
@@ -1800,7 +1801,7 @@ function App() {
       </header>
       <main id="main-content" className="page">
         <section id="dashboard" className="hero section-block">
-          <div className="hero-copy"><div className="hero-kicker"><span className="kicker-line" /><span>AI-POWERED PAYMENT SECURITY</span><span className="kicker-line" /></div><h1>Online payment<br /><span className="gradient-text">fraud detection</span></h1><p>Detect suspicious transactions with intelligent machine learning and real-time risk analysis.</p><div className="hero-actions"><button type="button" className="primary-button" onClick={() => navigate(dataset ? "analyzer" : "dataset")}><Icon name="zap" size={18} />{dataset ? "Open transaction analyzer" : "Start with your dataset"}<Icon name="arrow" size={16} /></button><button type="button" className="quiet-button" onClick={() => navigate("methodology")}><Icon name="layers" size={17} />View methodology</button></div><div className="hero-signals"><span><Icon name="checkCircle" size={15} />PaySim schema</span><span><Icon name="activity" size={15} />Calibrated risk engine</span><span><Icon name="scan" size={15} />{API_ENABLED ? "SHAP-ready evidence" : "Browser-side attribution"}</span></div></div><div className="hero-visual-wrap"><SecurityIllustration state={illustrationState} /><div className="hero-visual-caption"><span className="caption-line" /><span>Protection layer 01</span><strong>Decision intelligence</strong></div></div>
+          <div className="hero-copy"><div className="hero-kicker"><span className="kicker-line" /><span>AI-POWERED PAYMENT SECURITY</span><span className="kicker-line" /></div><h1>Online payment<br /><span className="gradient-text">fraud detection</span></h1><p>Detect suspicious transactions with intelligent machine learning and real-time risk analysis.</p><div className="hero-actions"><button type="button" className="primary-button" onClick={() => navigate(dataset ? "analyzer" : "dataset")}><Icon name="zap" size={18} />{dataset ? "Open transaction analyzer" : "Start with your dataset"}<Icon name="arrow" size={16} /></button><button type="button" className="quiet-button" onClick={() => navigate("methodology")}><Icon name="layers" size={17} />View methodology</button></div><div className="hero-signals"><span><Icon name="checkCircle" size={15} />PaySim schema</span><span><Icon name="activity" size={15} />Calibrated risk engine</span><span><Icon name="scan" size={15} />{API_ENABLED ? "SHAP-ready evidence" : "Browser-side attribution"}</span></div></div><div className="hero-visual-wrap"><SecurityIllustration state={illustrationState} heroVideo={!reducedMotion && theme === "light"} /><div className="hero-visual-caption"><span className="caption-line" /><span>Protection layer 01</span><strong>Decision intelligence</strong></div></div>
         </section>
         <StatusBar apiStatus={apiStatus} datasetState={datasetState} modelState={modelState} analysisState={analysisState} onRefresh={refreshConnection} />
         <WorkflowTimeline activeIndex={activeWorkflowIndex} onNavigate={navigate} />
@@ -1898,7 +1899,7 @@ button, a, input, select, summary { -webkit-tap-highlight-color: transparent; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
 .app-shell { min-height: 100vh; position: relative; overflow: hidden; background: var(--shell-gradient); }
 .ambient { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.ambient-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
+.ambient-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .68; }
 .ambient-blob { position: absolute; display: block; border-radius: 50%; filter: blur(2px); opacity: .42; mix-blend-mode: multiply; }
 .blob-one { width: 42vw; height: 42vw; max-width: 620px; max-height: 620px; left: -15vw; top: 9vh; background: radial-gradient(circle, rgba(67, 151, 255, .2), rgba(67, 151, 255, 0) 68%); animation: ambient-drift-one 20s ease-in-out infinite alternate; }
 .blob-two { width: 38vw; height: 38vw; max-width: 560px; max-height: 560px; right: -12vw; top: 22vh; background: radial-gradient(circle, rgba(15, 185, 170, .18), rgba(15, 185, 170, 0) 68%); animation: ambient-drift-two 24s ease-in-out infinite alternate; }
@@ -1976,6 +1977,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .security-visual { position: relative; min-height: 365px; display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(179, 205, 228, .68); border-radius: 30px; background: linear-gradient(145deg, rgba(255, 255, 255, .72), rgba(231, 244, 252, .58)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), var(--shadow-lg); }
 .security-visual::before { position: absolute; content: ""; inset: 14px; border: 1px dashed rgba(94, 151, 192, .23); border-radius: 22px; pointer-events: none; }
 .security-visual svg { position: relative; z-index: 2; width: 94%; max-width: 530px; height: auto; overflow: visible; }
+.security-visual .panel-bg-video { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; opacity: .5; border-radius: inherit; }
+.security-visual .panel-bg-veil { position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(247, 251, 255, .74), rgba(243, 248, 252, .58)); }
 .visual-halo { position: absolute; border-radius: 50%; border: 1px solid rgba(37, 99, 235, .13); animation: halo-breathe 6s ease-in-out infinite; }
 .halo-one { width: 260px; height: 260px; }
 .halo-two { width: 390px; height: 390px; animation-delay: -2.5s; opacity: .65; }
@@ -2176,7 +2179,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .ambient-blob, .ambient-particle, .visual-orbit, .contactless-wave, .network-line { animation: none !important; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
-[data-theme="dark"] .ambient-video { opacity: .38; }
 [data-theme="dark"] .ambient-blob { mix-blend-mode: screen; opacity: .28; }
 [data-theme="dark"] .ambient-grid-lines { opacity: .16; }
 [data-theme="dark"] .shield-alert { stroke: rgba(251, 146, 110, .55); }
