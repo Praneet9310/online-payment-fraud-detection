@@ -1790,7 +1790,7 @@ function App() {
   return (
     <div className={`app-shell ${reducedMotion ? "reduced-motion" : ""}`}>
       <style>{STYLES}</style>
-      <div className="ambient" aria-hidden="true">{theme === "dark" ? (reducedMotion ? <img className="ambient-video" src="/background/website-background-poster.jpg" alt="" /> : <video className="ambient-video" src="/background/website-background.mp4" poster="/background/website-background-poster.jpg" autoPlay muted loop playsInline preload="auto" />) : null}<span className="ambient-blob blob-one" /><span className="ambient-blob blob-two" /><span className="ambient-blob blob-three" /><span className="ambient-grid-lines" /><span className="ambient-particle particle-one" /><span className="ambient-particle particle-two" /><span className="ambient-particle particle-three" /><span className="ambient-particle particle-four" /></div>
+      <div className="ambient" aria-hidden="true">{reducedMotion ? <img className="ambient-video" src="/background/website-background-poster.jpg" alt="" /> : <video className="ambient-video" src="/background/website-background.mp4" poster="/background/website-background-poster.jpg" autoPlay muted loop playsInline preload="auto" />}<span className="ambient-veil" /><span className="ambient-blob blob-one" /><span className="ambient-blob blob-two" /><span className="ambient-blob blob-three" /><span className="ambient-grid-lines" /><span className="ambient-particle particle-one" /><span className="ambient-particle particle-two" /><span className="ambient-particle particle-three" /><span className="ambient-particle particle-four" /></div>
       <a className="skip-link" href="#main-content">Skip to dashboard content</a>
       <header className="topbar">
         <div className="topbar-inner">
@@ -1899,7 +1899,8 @@ button, a, input, select, summary { -webkit-tap-highlight-color: transparent; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
 .app-shell { min-height: 100vh; position: relative; overflow: hidden; background: var(--shell-gradient); }
 .ambient { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.ambient-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .68; }
+.ambient-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .42; }
+.ambient-veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(243, 248, 252, .8), rgba(243, 248, 252, .64)); }
 .ambient-blob { position: absolute; display: block; border-radius: 50%; filter: blur(2px); opacity: .42; mix-blend-mode: multiply; }
 .blob-one { width: 42vw; height: 42vw; max-width: 620px; max-height: 620px; left: -15vw; top: 9vh; background: radial-gradient(circle, rgba(67, 151, 255, .2), rgba(67, 151, 255, 0) 68%); animation: ambient-drift-one 20s ease-in-out infinite alternate; }
 .blob-two { width: 38vw; height: 38vw; max-width: 560px; max-height: 560px; right: -12vw; top: 22vh; background: radial-gradient(circle, rgba(15, 185, 170, .18), rgba(15, 185, 170, 0) 68%); animation: ambient-drift-two 24s ease-in-out infinite alternate; }
@@ -2179,6 +2180,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .ambient-blob, .ambient-particle, .visual-orbit, .contactless-wave, .network-line { animation: none !important; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+[data-theme="dark"] .ambient-veil { display: none; }
+[data-theme="dark"] .ambient-video { opacity: .68; }
 [data-theme="dark"] .ambient-blob { mix-blend-mode: screen; opacity: .28; }
 [data-theme="dark"] .ambient-grid-lines { opacity: .16; }
 [data-theme="dark"] .shield-alert { stroke: rgba(251, 146, 110, .55); }
