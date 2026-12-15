@@ -1,4 +1,3 @@
-@'
 # Online Payment Fraud Detection
 
 Online payment fraud detection using a stacked ML ensemble, with explainable predictions and a React dashboard.
@@ -13,7 +12,7 @@ Online payment fraud causes heavy financial losses, and fraudulent transactions 
 - Class imbalance handling with SMOTE
 - Four base models: Random Forest, XGBoost, LightGBM and CatBoost
 - Stacked ensemble that combines the base model predictions
-- Evaluation with imbalance-aware metrics (precision, recall, F1, ROC-AUC, PR curves)
+- Evaluation with imbalance-aware metrics (precision, recall, F1, ROC-AUC, PR-AUC)
 - SHAP explainability for global feature importance and single-transaction explanations
 - React dashboard for visualizing results
 
@@ -47,6 +46,10 @@ online-payment-fraud-detection/
 - File: `onlinefraud.csv` (about 493 MB, not included in this repo)
 - Download it and place it at `data/onlinefraud.csv`
 
+### Transaction types vs fraud
+
+![Transaction Type vs Fraud](visualizations/eda_type_vs_fraud.png)
+
 ## Setup
 
 ```bash
@@ -72,22 +75,38 @@ npm run dev
 
 ## Results
 
-Evaluated on a stratified hold-out set of 10,000 transactions containing 13 fraud cases. Scores below are for the fraud class.
+Evaluated on a stratified hold-out set of 10,000 transactions containing 13 fraud cases. Scores below are for the fraud class at the default 0.5 threshold.
 
-| Model | Precision | Recall | F1-Score | ROC-AUC |
-|-------|-----------|--------|----------|---------|
-| Random Forest | 0.1765 | 0.9231 | 0.2963 | 0.9965 |
-| XGBoost | 0.3000 | 0.9231 | 0.4528 | 0.9993 |
-| LightGBM | 0.3429 | 0.9231 | 0.5000 | 0.9991 |
-| CatBoost | 0.2609 | 0.9231 | 0.4068 | 0.9991 |
-| **Stacked Ensemble** | **0.4138** | 0.9231 | **0.5714** | 0.9975 |
+| Model | Precision | Recall | F1-Score | ROC-AUC | PR-AUC |
+|-------|-----------|--------|----------|---------|--------|
+| Random Forest | 0.1765 | 0.9231 | 0.2963 | 0.9965 | 0.7957 |
+| XGBoost | 0.3000 | 0.9231 | 0.4528 | 0.9993 | 0.8944 |
+| LightGBM | 0.3429 | 0.9231 | 0.5000 | 0.9991 | 0.8781 |
+| CatBoost | 0.2609 | 0.9231 | 0.4068 | 0.9991 | 0.8851 |
+| **Stacked Ensemble** | **0.4138** | 0.9231 | **0.5714** | 0.9975 | 0.8340 |
+
+### Model comparison
+
+![Model Comparison](visualizations/model_comparison_bar_chart.png)
+
+### Confusion matrix (Stacked Ensemble)
+
+![Confusion Matrix](visualizations/confusion_matrix_stack.png)
+
+The stacked model catches 12 of 13 fraud cases, with 17 false alarms among 9,987 legitimate transactions.
+
+### ROC and Precision-Recall curves
+
+![ROC Curve Comparison](visualizations/roc_curve_comparison.png)
+
+![Precision-Recall Curve Comparison](visualizations/pr_curve_comparison.png)
 
 **Key observations**
 
 - All models catch 12 of 13 fraud cases (92.3% recall).
-- The stacked ensemble has the highest precision and F1, meaning the fewest false alarms among the models.
-- ROC-AUC is very high for every model. XGBoost, LightGBM and CatBoost score slightly higher on ROC-AUC than the stack, so the stacking gain is mainly in precision.
-- Precision is low overall because fraud is extremely rare and SMOTE with the default threshold flags many legitimate transactions. Threshold tuning is the next step.
+- At the default threshold, the stacked ensemble has the highest precision and F1, meaning the fewest false alarms.
+- On threshold-independent metrics (ROC-AUC and PR-AUC), XGBoost, LightGBM and CatBoost score as well as or better than the stack. The stack's advantage is therefore threshold-dependent, and tuning the threshold for each model is the fairest next comparison.
+- Precision is low overall because fraud is extremely rare and SMOTE with the default threshold flags many legitimate transactions.
 
 > **Note:** The hold-out set contains only 13 fraud cases, so a single prediction changes recall and precision noticeably. Results should be validated with cross-validation and a larger or time-based split.
 
@@ -95,9 +114,13 @@ Evaluated on a stratified hold-out set of 10,000 transactions containing 13 frau
 
 SHAP is used to show which features drive predictions, both globally and for individual transactions (for example, `oldbalanceOrg` and `amount` increased the fraud probability for a flagged transaction).
 
-## Screenshots
+### Global feature importance
 
-[Add dashboard and visualization screenshots here, e.g. `![ROC Curve](visualizations/roc_curve_comparison.png)`]
+![SHAP Summary](visualizations/shap_summary_plot.png)
+
+### Single transaction explanation
+
+![SHAP Single Transaction](visualizations/shap_single_transaction.png)
 
 ## Future Improvements
 
@@ -109,6 +132,5 @@ SHAP is used to show which features drive predictions, both globally and for ind
 ## Author
 
 **Praneet**
-- GitHub: [@Praneet9310](https://github.com/Praneet9310)
+- GitHub: [Praneet9310](https://github.com/Praneet9310)
 - LinkedIn: [praneet-s-344740329](https://linkedin.com/in/praneet-s-344740329)
-'@ | Set-Content -Path README.md -Encoding utf8
